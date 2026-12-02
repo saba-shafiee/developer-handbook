@@ -11,3 +11,9 @@ Prepare an application service account, virtual environment, reviewed Nginx conf
 5. Run `sudo nginx -t` before reload. Verify HTTPS, a static asset and a test authenticated write. Check the WebSocket handshake when applicable.
 
 For a 502, compare the configured upstream against the bind address and inspect the service logs. If verification fails, restore the previous release and proxy configuration, then use the separately rehearsed recovery plan for database changes.
+
+## Provision a fresh Ubuntu host
+
+Use packages supported by the target Ubuntu release. Create a project virtual environment with `python3 -m venv .venv` and install the release requirements with `.venv/bin/python -m pip install -r requirements.txt`. Keep the release tree read-only for the application service where practical. Give its service account write access only to directories it owns or uses for runtime data, and confirm that Nginx can read the files it serves.
+
+After installing the systemd unit, run `sudo systemctl enable --now example-app.service` if it should start at boot. Verify both `systemctl is-enabled example-app.service` and `systemctl is-active example-app.service`. Boot enablement and current service status are separate checks.
